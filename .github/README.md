@@ -9,7 +9,7 @@ silhouette, video portraits and female-addressed dialogue. Male characters
 stay as in GAMMA, and so do NPCs and mutants apart from their step sounds and
 31 NPC suit textures.
 
-It requires GAMMA Character Selector d2026.11.1.2 or newer; d2026.11.2.1 or
+It requires GAMMA Character Selector d2026.11.1.2 or newer; d2026.12.7.1 or
 newer is recommended. Without the Selector, Female is not offered, but the
 step sound bank and the 31 NPC suit textures still change every character.
 

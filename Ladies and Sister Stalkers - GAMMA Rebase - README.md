@@ -1,6 +1,6 @@
 # Ladies and Sister Stalkers - GAMMA Rebase
 
-Version `d2026.11.2.1`
+Version `d2026.12.7.1`
 
 The Ladies and Sister Stalkers (LASS 2.1) female player character for GAMMA, as a
 Female pack for GAMMA Character Selector. Choose Female on the New Game screen to
@@ -63,8 +63,9 @@ no other GAMMA or Anomaly file.
 - **GAMMA Character Selector d2026.11.1.2 or newer.** This build has no standalone
   mode: without the Selector, Female is not offered, and the only change left is
   the step sound bank and the 31 NPC suit textures that this build overwrites
-  for every character (see What it does). GAMMA Character Selector d2026.11.2.1
-  or newer is recommended for the pack's extra rows (see Compatibility and
+  for every character (see What it does). GAMMA Character Selector d2026.12.7.1
+  or newer is recommended for the pack's extra rows, `xrRazom` 1.5 co-op
+  support and routing of the newly added dialogue lines (see Compatibility and
   conflicts).
 - The Modded Exes build that GAMMA installs. The portraits are Ogg Theora
   videos, which the game engine plays as textures; they were seen playing on
@@ -123,13 +124,15 @@ no other GAMMA or Anomaly file.
 - Built for GAMMA Character Selector's external-pack interface: package `lass`,
   marker `configs\lass_gcs_female_pack_v1.ltx`, pack
   `configs\plugins\gcs\packs\50_lass_female.ltx`.
-- GAMMA Character Selector d2026.11.2.1 or newer also applies the pack's extra
+- GAMMA Character Selector d2026.12.7.1 or newer also applies the pack's extra
   rows (weapon and bolt sections that inherit Female's corrections, such as the
-  KSG-23 scopes and the TOZ-34 variants, and one more HUD section's hands) and
+  KSG-23 scopes and the TOZ-34 variants, and one more HUD section's hands),
   compares each row, except the player's own body, legs and default hands,
-  with the running GAMMA: an offset made for a different GAMMA value follows
+  with the running GAMMA (an offset made for a different GAMMA value follows
   GAMMA's new value with Female's correction added, and any other such row is
-  kept and noted in the log. Older Selectors apply the main rows only.
+  kept and noted in the log), routes all newly added dialogue phrase IDs and
+  supports mixed-gender `xrRazom` 1.5 co-op. Older Selectors apply the main
+  rows only.
 - Works with GAMMA's own scripts. VAREFINED, AGDD, FDDA, the Body Health System
   and GAMMA's footstep and jump scripts stay authoritative; the Rebase adapts to
   them instead of replacing them.
@@ -182,20 +185,11 @@ cannot be loaded until the mod is installed again. No settings are left behind.
 
 ## Known issues
 
-- This build was only briefly tested in game, together with the GAMMA Character
-  Selector build that first applies the pack's extra rows (see Compatibility
-  and conflicts). With that Selector build, two new Female games reached the
-  starting level and ran for about 12 seconds each, with no error from this
-  mod. The other checks used earlier copies of it. At the main menu, Female was
-  listed and valid, all 768 of its body rows applied and read back as written,
-  the extra rows took their female values, and switching to Male returned every
-  row it had changed to GAMMA's value. Loaded through the console
-  (`start server`, which skips the Load menu's checks), a Female save made with
-  the build before this one came up as Female with Female's voice profile, and
-  the weapon-inspection voice line resolved to this build's female recordings
-  through Voiced Actor Refined, with no error from this mod. The build before
-  this one was itself played briefly: one new Female game with the Character
-  Selector, and one of its saves loaded through the console. Male games with
+- This build was only briefly tested in game together with the current GAMMA
+  Character Selector build: in a two-session `xrRazom` 1.5 co-op run
+  (Male host and Female peer, including disconnect and reconnect), in a solo
+  Female run without `xrRazom`, and in both English and Russian (`language =
+  rus`) startups, with no error from this mod or the Selector. Male games with
   this mod installed, games with an older GAMMA Character Selector, saves from
   the old Rebase and longer play have not been tested in game yet. Report
   crashes with the newest `xray_*.log` from Anomaly's `appdata\logs` folder.
@@ -229,6 +223,16 @@ cannot be loaded until the mod is installed again. No settings are left behind.
   step sounds for some mutant steps and object impacts.
 
 ## Changelog
+
+### d2026.12.7.1
+
+- Rebuilt the English and Russian Female dialogue text provider (329 English
+  and 1,252 Russian strings): reverted misgendered lines spoken to male NPCs,
+  fixed broken and half-feminized Russian grammar (pronoun and noun agreement,
+  Arena announcements and verb conjugations), and added missing Female-addressed
+  overrides in both languages.
+- Updated recommended GAMMA Character Selector build for routing of the newly
+  added dialogue lines and mixed-gender `xrRazom` 1.5 co-op support.
 
 ### d2026.11.2.1
 
