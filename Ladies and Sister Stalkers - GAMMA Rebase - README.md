@@ -1,6 +1,6 @@
 # Ladies and Sister Stalkers - GAMMA Rebase
 
-Version `d2026.12.7.1`
+Version `d2026.12.11.1`
 
 The Ladies and Sister Stalkers (LASS 2.1) female player character for GAMMA, as a
 Female pack for GAMMA Character Selector. Choose Female on the New Game screen to
@@ -38,7 +38,7 @@ no other GAMMA or Anomaly file.
   files that used to replace GAMMA's own files now live in the
   mod's own folders (`lass\female`, `lass\npc`) and are used only for Female.
 - What it still changes for everyone: GAMMA's NPC and creature step sound bank
-  (`sounds\material\human\step`, 66 files), which GAMMA's material pairs also
+  (`sounds\material\human\step`, 70 files), which GAMMA's material pairs also
   use for some mutant steps and object impact sounds, and 31 NPC suit texture
   files. Those are loaded once for all characters, so they cannot follow the
   chosen gender.
@@ -47,8 +47,9 @@ no other GAMMA or Anomaly file.
   console keep GAMMA's models, hands, player voice, sounds and text. The New
   Game screen always has a gender selected, so the console is the only way to
   start a new game without one.
-- It removes nothing that LASS shipped. Whole-file text and config replacements
-  became per-gender text and Selector rows.
+- It removes nothing that LASS shipped, except two ungendered stock text entries
+  that GAMMA updated (`story_dolg_1`, see Known issues). Whole-file text and
+  config replacements became per-gender text and Selector rows.
 - The animated portraits are 14 Ogg Theora videos that sit next to the LASS
   frame animations, which keep their old paths. Fifteen empty files,
   `textures\ui_a_portret_animated_female_*.ogm`, make the engine draw each
@@ -58,7 +59,7 @@ no other GAMMA or Anomaly file.
 ## Requirements
 
 - S.T.A.L.K.E.R. Anomaly 1.5.3.
-- GAMMA, modpack definition 920 (built and checked against it; only briefly
+- GAMMA 0.9.5.1, modpack definition 920 (built and checked against it; not yet
   tested in game, see Known issues).
 - **GAMMA Character Selector d2026.11.1.2 or newer.** This build has no standalone
   mode: without the Selector, Female is not offered, and the only change left is
@@ -107,8 +108,8 @@ no other GAMMA or Anomaly file.
    Only the step sound bank and the 31 NPC suit textures overwrite files, and
    they take effect only if they win over GAMMA's copies, so it must sit below
    these GAMMA mods, which ship the same files:
-   - the step sound bank: `G.A.M.M.A. Footsteps` and
-     `3- Soundscape Overhaul - Solarint`;
+   - the step sound bank: `G.A.M.M.A. Footsteps`,
+     `3- Soundscape Overhaul - Solarint` and `Oleh's NPC Footstep Sounds`;
    - the NPC suit textures: `29- Dux's Innemurable Characters Kit - DuxFortis`,
      `31- Fixed Vanilla Models and Textures - Blackgrowl`,
      `32- FVM Nosorogs models - Blackgrowl` and
@@ -185,14 +186,14 @@ cannot be loaded until the mod is installed again. No settings are left behind.
 
 ## Known issues
 
-- This build was only briefly tested in game together with the current GAMMA
-  Character Selector build: in a two-session `xrRazom` 1.5 co-op run
-  (Male host and Female peer, including disconnect and reconnect), in a solo
-  Female run without `xrRazom`, and in both English and Russian (`language =
-  rus`) startups, with no error from this mod or the Selector. Male games with
-  this mod installed, games with an older GAMMA Character Selector, saves from
-  the old Rebase and longer play have not been tested in game yet. Report
-  crashes with the newest `xray_*.log` from Anomaly's `appdata\logs` folder.
+- This build has not yet been tested in game on GAMMA 0.9.5.1; all automated
+  build, relocation, script, LuaJIT and zero-overwrite checks pass. The prior
+  build was briefly tested in game on GAMMA 0.9.5 together with the current
+  GAMMA Character Selector build (solo Female, English and Russian startups,
+  and `xrRazom` 1.5 co-op). Male games with this mod installed, games with an
+  older GAMMA Character Selector, saves from the old Rebase and longer play
+  have not been tested in game yet. Report crashes with the newest
+  `xray_*.log` from Anomaly's `appdata\logs` folder.
 - The portrait videos were seen playing in game, but their colours with the
   empty video-shader files have not been checked yet.
 - One Russian line, Voronin's briefing `voronin_living_legend_3`, is not the
@@ -204,6 +205,12 @@ cannot be loaded until the mod is installed again. No settings are left behind.
   showed GAMMA's masculine line; Selector rc15 showed the LASS edit of the
   vanilla line.
   Apart from this line, a Female player sees every LASS text edit.
+- One ungendered lore line in English and Russian, Voronin's Duty-enemies
+  overview `story_dolg_1` in `st_dialogs_bar.xml`, is not the old Rebase's
+  text. GAMMA 0.9.5.1 updated that stock line to list five Duty enemies
+  including Clear Sky; because the old Rebase only carried an older four-enemy
+  copy with no gender-specific phrasing, this build leaves GAMMA's updated
+  line in place for every character.
 - With the Original Trio pack, its three portraits use the Selector's static
   pictures as thumbnails instead of a frame of the animation.
 - A save made before the Character Selector was installed has no gender and stays
@@ -223,6 +230,23 @@ cannot be loaded until the mod is installed again. No settings are left behind.
   step sounds for some mutant steps and object impacts.
 
 ## Changelog
+
+### d2026.12.11.1
+
+- Updated for GAMMA 0.9.5.1 (modpack definition 920):
+  - Relocated `jump_concrete_1`–`5` and `jump_metal_plate_1`–`5` under
+    `sounds\lass\female\jump` (and routed them in the movement profile and
+    movement adapter) so GAMMA 0.9.5.1's new concrete and metal-plate jump
+    sounds stay untouched for Male characters.
+  - Guarded the stance adapter's legacy exoskeleton servo layer when GAMMA's
+    `move_effects.play_exo_servo_sound` is present, preventing doubled crouch
+    and stand servo sounds for Female characters.
+  - Updated the documented step sound bank count to 70 files (adding
+    `n_earth_7`–`10` from GAMMA 0.9.5.1) and added
+    `Oleh's NPC Footstep Sounds` to the Installation priority list.
+  - Kept GAMMA 0.9.5.1's updated ungendered `story_dolg_1` briefing in
+    `st_dialogs_bar.xml` instead of reverting it to the old Rebase's outdated
+    four-enemy copy.
 
 ### d2026.12.7.1
 
