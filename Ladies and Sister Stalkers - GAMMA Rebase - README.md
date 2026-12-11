@@ -1,6 +1,6 @@
 # Ladies and Sister Stalkers - GAMMA Rebase
 
-Version `d2026.12.11.1`
+Version `d2026.12.12.1`
 
 The Ladies and Sister Stalkers (LASS 2.1) female player character for GAMMA, as a
 Female pack for GAMMA Character Selector. Choose Female on the New Game screen to
@@ -188,11 +188,12 @@ cannot be loaded until the mod is installed again. No settings are left behind.
 
 - This build has not yet been tested in game on GAMMA 0.9.5.1; all automated
   build, relocation, script, LuaJIT and zero-overwrite checks pass. The prior
-  build was briefly tested in game on GAMMA 0.9.5 together with the current
-  GAMMA Character Selector build (solo Female, English and Russian startups,
-  and `xrRazom` 1.5 co-op). Male games with this mod installed, games with an
-  older GAMMA Character Selector, saves from the old Rebase and longer play
-  have not been tested in game yet. Report crashes with the newest
+  build passed a scripted Female startup and live-world check on GAMMA 0.9.5.1,
+  and an earlier build was briefly tested in game on GAMMA 0.9.5 together with
+  the current GAMMA Character Selector build (solo Female, English and Russian
+  startups, and `xrRazom` 1.5 co-op). Male games with this mod installed, games
+  with an older GAMMA Character Selector, saves from the old Rebase and longer
+  play have not been tested in game yet. Report crashes with the newest
   `xray_*.log` from Anomaly's `appdata\logs` folder.
 - The portrait videos were seen playing in game, but their colours with the
   empty video-shader files have not been checked yet.
@@ -222,14 +223,27 @@ cannot be loaded until the mod is installed again. No settings are left behind.
   those six under `lass\female` and no longer applies them, so with that option
   those legs look as in GAMMA without this mod, for every gender.
 - For Female, the bullet bolt does not get the LASS bolt's HUD field of view,
-  its draw, holster, throw-start, inspect and scripted shot sounds or its
-  crouch-walk animation, and stays as in GAMMA there: GAMMA gives no bolt
-  these settings, and the Selector can add them to the normal bolt only.
+  its throw-start, inspect and scripted shot sounds or its crouch-walk
+  animation, and stays as in GAMMA there: GAMMA gives no bolt these settings,
+  and the Selector can add them to the normal bolt only.
 - The NPC and creature step sound bank and the 31 NPC suit textures still
   change every character, Male included. GAMMA's material pairs also play those
   step sounds for some mutant steps and object impacts.
 
 ## Changelog
+
+### d2026.12.12.1
+
+- Re-derived the Female body pack against GAMMA 0.9.5.1 (modpack definition
+  920):
+  - Added Female draw and holster sounds for the bullet bolt (`bolt_bullet`) and
+    Female item-position alignment for the new TOZ-34 Mark 4 23mm variants
+    (`wpn_toz34_mark4_23_hud` and `wpn_toz34_mark4_23_leupold_hud`).
+  - Updated KSG-23, TOZ-34 and bolt baseline values to GAMMA 0.9.5.1 and
+    removed the five old TOZ-34 variant HUD sections dropped by GAMMA 0.9.5.1
+    (`wpn_toz34_mark4_hud`, `wpn_toz34_sk1_hud`, `wpn_toz34_sk2_hud`,
+    `wpn_toz34_obrez_sk1_hud` and `wpn_toz34_obrez_sk2_hud`), eliminating
+    Female dropped-row and stale-row startup log notices.
 
 ### d2026.12.11.1
 
